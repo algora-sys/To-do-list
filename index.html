@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f8fb" />
+    <meta name="description" content="A calm little to-do list for keeping track of what matters today." />
+    <title>Daylight — Your to-do list</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daylight home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>daylight</span>
+        </a>
+        <div class="top-actions">
+          <span class="top-note"><span class="sparkle" aria-hidden="true"></span> A little space to focus</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+            <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+            <span id="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="todo-card" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow" id="today-date">YOUR DAY</p>
+          <h1 id="page-title">Make room for<br /><span>what matters.</span></h1>
+          <p class="intro-copy">One step at a time. Yallah we got this.</p>
+        </div>
+
+        <section class="week-planner" aria-labelledby="planner-title">
+          <div class="planner-heading">
+            <div>
+              <p class="planner-kicker">PLAN AHEAD</p>
+              <h2 id="planner-title">Your week</h2>
+            </div>
+            <div class="week-navigation" aria-label="Week navigation">
+              <button class="week-nav-button" id="previous-week" type="button" aria-label="Previous week">‹</button>
+              <span class="week-range" id="week-range"></span>
+              <button class="week-nav-button" id="next-week" type="button" aria-label="Next week">›</button>
+            </div>
+          </div>
+          <div class="week-days" id="week-days" role="group" aria-label="Choose a day"></div>
+          <p class="planning-for" id="planning-for"></p>
+        </section>
+
+        <form class="task-form" id="task-form">
+          <label class="visually-hidden" for="task-input">Add a task</label>
+          <span class="plus-icon" aria-hidden="true">+</span>
+          <input id="task-input" name="task" type="text" maxlength="160" placeholder="Any plans for today huh?" autocomplete="off" required />
+          <button class="add-button" type="submit">ADD TASK<span aria-hidden="true"></span></button>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="list-heading">
+            <h2>Your list</h2>
+            <span class="task-count" id="task-count">0 left</span>
+          </div>
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">To do</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Done</button>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true"><span class="sun"></span><span class="horizon"></span></div>
+          <p class="empty-title">A fresh start.</p>
+          <p class="empty-copy">Add a task above and give your day a little direction.</p>
+        </div>
+
+        <footer class="list-footer">
+          <p><span class="footer-dot" aria-hidden="true"></span><span id="footer-message">Small steps still move you forward.</span></p>
+          <button id="clear-completed" class="clear-button" type="button" hidden>Clear completed</button>
+        </footer>
+
+        <section class="focus-timer" aria-labelledby="timer-title">
+          <div class="timer-heading">
+            <div>
+              <p class="planner-kicker">FOCUS TIME</p>
+              <h2 id="timer-title">Pomodoro timer</h2>
+            </div>
+            <span class="session-count" id="session-count">0 / 4 focus sessions</span>
+          </div>
+          <div class="timer-modes" role="group" aria-label="Choose a timer mode">
+            <button class="timer-mode is-active" type="button" data-timer-mode="focus" aria-pressed="true"><span>Focus</span><small>25 min</small></button>
+            <button class="timer-mode" type="button" data-timer-mode="shortBreak" aria-pressed="false"><span>Short break</span><small>5 min</small></button>
+            <button class="timer-mode" type="button" data-timer-mode="longBreak" aria-pressed="false"><span>Long break</span><small>15 min</small></button>
+          </div>
+          <div class="timer-center">
+            <div class="timer-ring" id="timer-ring" role="timer" aria-label="Focus timer, 25 minutes remaining">
+              <span class="timer-digits" id="timer-digits">25:00</span>
+            </div>
+            <div class="timer-details">
+              <p class="timer-mode-name" id="timer-mode-name">Focus session</p>
+              <p class="timer-message" id="timer-message">Ready when you are.</p>
+            </div>
+          </div>
+          <div class="timer-actions">
+            <button class="timer-start" id="timer-start" type="button">Start focus</button>
+            <button class="timer-reset" id="timer-reset" type="button">Reset</button>
+          </div>
+        </section>
+        <p class="visually-hidden" id="live-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="page-footer">Made for calmer days <span aria-hidden="true"></span></footer>
+    </main>
+  </body>
+</html>
+
